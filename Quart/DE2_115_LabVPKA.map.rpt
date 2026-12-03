@@ -1,0 +1,653 @@
+Analysis & Synthesis report for DE2_115_LabVPKA
+Thu Dec 03 14:26:26 2026
+Quartus II Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. Registers Removed During Synthesis
+ 10. General Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for User Entity Instance: avalon_mm_intf:avalon
+ 13. Parameter Settings for User Entity Instance: fp32_regs:u_regs
+ 14. Parameter Settings for User Entity Instance: fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mux2:u_norm_mux
+ 15. Parameter Settings for User Entity Instance: fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align
+ 16. Parameter Settings for User Entity Instance: fp32_core:u_core|fp32_core_zero_bypass:u_mul_zero
+ 17. Parameter Settings for User Entity Instance: fp32_core:u_core|fp32_core_zero_bypass:u_add_zero
+ 18. Parameter Settings for Inferred Entity Instance: fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult|lpm_mult:Mult0
+ 19. lpm_mult Parameter Settings by Entity Instance
+ 20. Port Connectivity Checks: "fp32_core:u_core|fp32_adder:u_adder|fp32a_pack_normal:u_pack"
+ 21. Port Connectivity Checks: "fp32_core:u_core|fp32_adder:u_adder|fp32a_sig_addsub:u_addsub"
+ 22. Port Connectivity Checks: "fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align"
+ 23. Port Connectivity Checks: "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_pack_normal:u_pack"
+ 24. Port Connectivity Checks: "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mul_exp_correct:u_nr"
+ 25. Port Connectivity Checks: "fp32_core:u_core"
+ 26. Port Connectivity Checks: "fp32_regs:u_regs"
+ 27. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2010 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++------------------------------------+----------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Thu Dec 03 14:26:26 2026        ;
+; Quartus II Version                 ; 9.1 Build 350 03/24/2010 SP 2 SJ Web Edition ;
+; Revision Name                      ; DE2_115_LabVPKA                              ;
+; Top-level Entity Name              ; fp32_top                                     ;
+; Family                             ; Cyclone IV E                                 ;
+; Total logic elements               ; 1,600                                        ;
+;     Total combinational functions  ; 1,500                                        ;
+;     Dedicated logic registers      ; 339                                          ;
+; Total registers                    ; 339                                          ;
+; Total pins                         ; 107                                          ;
+; Total virtual pins                 ; 0                                            ;
+; Total memory bits                  ; 0                                            ;
+; Embedded Multiplier 9-bit elements ; 7                                            ;
+; Total PLLs                         ; 0                                            ;
++------------------------------------+----------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP4CE115F29C7      ;                    ;
+; Top-level entity name                                                      ; fp32_top           ; DE2_115_LabVPKA    ;
+; Family name                                                                ; Cyclone IV E       ; Stratix II         ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Show Parameter Settings Tables in Synthesis Report                         ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 10     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                           ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                 ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------+
+; avalon_mm_intf.sv                ; yes             ; User SystemVerilog HDL File  ; D:/RABOCHKA/9SEM/VPKA/QUART/avalon_mm_intf.sv                ;
+; fp32_adder.sv                    ; yes             ; User SystemVerilog HDL File  ; D:/RABOCHKA/9SEM/VPKA/QUART/fp32_adder.sv                    ;
+; fp32_core.sv                     ; yes             ; User SystemVerilog HDL File  ; D:/RABOCHKA/9SEM/VPKA/QUART/fp32_core.sv                     ;
+; fp32_multiplier.sv               ; yes             ; User SystemVerilog HDL File  ; D:/RABOCHKA/9SEM/VPKA/QUART/fp32_multiplier.sv               ;
+; fp32_regs.sv                     ; yes             ; User SystemVerilog HDL File  ; D:/RABOCHKA/9SEM/VPKA/QUART/fp32_regs.sv                     ;
+; fp32_regs_pkg.sv                 ; yes             ; User SystemVerilog HDL File  ; D:/RABOCHKA/9SEM/VPKA/QUART/fp32_regs_pkg.sv                 ;
+; fp32_top.sv                      ; yes             ; User SystemVerilog HDL File  ; D:/RABOCHKA/9SEM/VPKA/QUART/fp32_top.sv                      ;
+; lpm_mult.tdf                     ; yes             ; Megafunction                 ; c:/altera/91sp2/quartus/libraries/megafunctions/lpm_mult.tdf ;
+; db/mult_bdt.tdf                  ; yes             ; Auto-Generated Megafunction  ; D:/RABOCHKA/9SEM/VPKA/QUART/db/mult_bdt.tdf                  ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimated Total logic elements              ; 1,600     ;
+;                                             ;           ;
+; Total combinational functions               ; 1500      ;
+; Logic element usage by number of LUT inputs ;           ;
+;     -- 4 input functions                    ; 609       ;
+;     -- 3 input functions                    ; 729       ;
+;     -- <=2 input functions                  ; 162       ;
+;                                             ;           ;
+; Logic elements by mode                      ;           ;
+;     -- normal mode                          ; 1257      ;
+;     -- arithmetic mode                      ; 243       ;
+;                                             ;           ;
+; Total registers                             ; 339       ;
+;     -- Dedicated logic registers            ; 339       ;
+;     -- I/O registers                        ; 0         ;
+;                                             ;           ;
+; I/O pins                                    ; 107       ;
+; Embedded Multiplier 9-bit elements          ; 7         ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 339       ;
+; Total fan-out                               ; 6136      ;
+; Average fan-out                             ; 2.98      ;
++---------------------------------------------+-----------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                              ;
++--------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node                       ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                ; Library Name ;
++--------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+--------------+
+; |fp32_top                                        ; 1500 (9)          ; 339 (0)      ; 0           ; 7            ; 1       ; 3         ; 107  ; 0            ; |fp32_top                                                                                                          ; work         ;
+;    |fp32_core:u_core|                            ; 1352 (171)        ; 168 (168)    ; 0           ; 7            ; 1       ; 3         ; 0    ; 0            ; |fp32_top|fp32_core:u_core                                                                                         ;              ;
+;       |fp32_adder:u_adder|                       ; 659 (12)          ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder                                                                      ;              ;
+;          |fp32a_add_exp_correct:u_exp|           ; 20 (20)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_add_exp_correct:u_exp                                          ;              ;
+;          |fp32a_compare_magnitude:u_compare|     ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_compare_magnitude:u_compare                                    ;              ;
+;          |fp32a_exp_difference:u_exp_difference| ; 8 (8)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_exp_difference:u_exp_difference                                ;              ;
+;          |fp32a_index_offset:u_k_offset|         ; 5 (5)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_index_offset:u_k_offset                                        ;              ;
+;          |fp32a_msb_seeker28:u_msb|              ; 53 (53)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_msb_seeker28:u_msb                                             ;              ;
+;          |fp32a_pack_normal:u_pack|              ; 23 (23)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_pack_normal:u_pack                                             ;              ;
+;          |fp32a_round_rne:u_round|               ; 29 (29)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_round_rne:u_round                                              ;              ;
+;          |fp32a_shift_right_jam:u_align|         ; 174 (174)         ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align                                        ;              ;
+;          |fp32a_sig_addsub:u_addsub|             ; 81 (81)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_sig_addsub:u_addsub                                            ;              ;
+;          |fp32a_sum_normalize:u_normalize|       ; 160 (160)         ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_sum_normalize:u_normalize                                      ;              ;
+;          |fp32a_swap_operands:u_swap|            ; 62 (62)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_swap_operands:u_swap                                           ;              ;
+;       |fp32_core_control:u_control|              ; 10 (10)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_core_control:u_control                                                             ;              ;
+;       |fp32_core_mux2:u_mul_a|                   ; 32 (32)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_core_mux2:u_mul_a                                                                  ;              ;
+;       |fp32_core_mux2:u_mul_b|                   ; 31 (31)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_core_mux2:u_mul_b                                                                  ;              ;
+;       |fp32_core_mux2:u_output|                  ; 74 (74)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_core_mux2:u_output                                                                 ;              ;
+;       |fp32_core_mux3:u_add_a|                   ; 75 (75)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_core_mux3:u_add_a                                                                  ;              ;
+;       |fp32_core_mux3:u_add_b|                   ; 76 (76)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_core_mux3:u_add_b                                                                  ;              ;
+;       |fp32_core_zero_bypass:u_add_zero|         ; 22 (22)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_core_zero_bypass:u_add_zero                                                        ;              ;
+;       |fp32_core_zero_bypass:u_mul_zero|         ; 22 (22)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_core_zero_bypass:u_mul_zero                                                        ;              ;
+;       |fp32_multiplier:u_multiplier|             ; 180 (15)          ; 0 (0)        ; 0           ; 7            ; 1       ; 3         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier                                                            ;              ;
+;          |fp32m_bias_subtract:u_bias|            ; 10 (10)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_bias_subtract:u_bias                                 ;              ;
+;          |fp32m_exp_sum:u_exp_sum|               ; 9 (9)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_exp_sum:u_exp_sum                                    ;              ;
+;          |fp32m_fields:u_fields_a|               ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_fields:u_fields_a                                    ;              ;
+;          |fp32m_fields:u_fields_b|               ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_fields:u_fields_b                                    ;              ;
+;          |fp32m_mul_exp_correct:u_nr|            ; 22 (22)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mul_exp_correct:u_nr                                 ;              ;
+;          |fp32m_mult24:u_mult|                   ; 55 (0)            ; 0 (0)        ; 0           ; 7            ; 1       ; 3         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult                                        ;              ;
+;             |lpm_mult:Mult0|                     ; 55 (0)            ; 0 (0)        ; 0           ; 7            ; 1       ; 3         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult|lpm_mult:Mult0                         ;              ;
+;                |mult_bdt:auto_generated|         ; 55 (55)           ; 0 (0)        ; 0           ; 7            ; 1       ; 3         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult|lpm_mult:Mult0|mult_bdt:auto_generated ;              ;
+;          |fp32m_mux2:u_norm_mux|                 ; 23 (23)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mux2:u_norm_mux                                      ;              ;
+;          |fp32m_pack_normal:u_pack|              ; 8 (8)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_pack_normal:u_pack                                   ;              ;
+;          |fp32m_round_rne:u_round|               ; 34 (34)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_round_rne:u_round                                    ;              ;
+;    |fp32_regs:u_regs|                            ; 139 (139)         ; 171 (171)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |fp32_top|fp32_regs:u_regs                                                                                         ;              ;
++--------------------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary        ;
++---------------------------------------+-------------+
+; Statistic                             ; Number Used ;
++---------------------------------------+-------------+
+; Simple Multipliers (9-bit)            ; 1           ;
+; Simple Multipliers (18-bit)           ; 3           ;
+; Embedded Multiplier Blocks            ; --          ;
+; Embedded Multiplier 9-bit elements    ; 7           ;
+; Signed Embedded Multipliers           ; 0           ;
+; Unsigned Embedded Multipliers         ; 4           ;
+; Mixed Sign Embedded Multipliers       ; 0           ;
+; Variable Sign Embedded Multipliers    ; 0           ;
+; Dedicated Input Shift Register Chains ; 0           ;
++---------------------------------------+-------------+
+Note: number of Embedded Multiplier Blocks used is only available after a successful fit.
+
+
++--------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                         ;
++---------------------------------------+----------------------------------------------------+
+; Register name                         ; Reason for Removal                                 ;
++---------------------------------------+----------------------------------------------------+
+; fp32_regs:u_regs|readback_done_q      ; Merged with fp32_regs:u_regs|cpuif_req_stall_sr[0] ;
+; Total Number of Removed Registers = 1 ;                                                    ;
++---------------------------------------+----------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 339   ;
+; Number of registers using Synchronous Clear  ; 7     ;
+; Number of registers using Synchronous Load   ; 1     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 298   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                            ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------------------+
+; 3:1                ; 100 bits  ; 200 LEs       ; 100 LEs              ; 100 LEs                ; Yes        ; |fp32_top|fp32_core:u_core|c_q[11]                                                          ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |fp32_top|fp32_core:u_core|temp_q[24]                                                       ;
+; 3:1                ; 29 bits   ; 58 LEs        ; 29 LEs               ; 29 LEs                 ; Yes        ; |fp32_top|fp32_regs:u_regs|readback_data_q[21]                                              ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |fp32_top|fp32_core:u_core|o_result[8]                                                      ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_control.start.value                 ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_sel.operation.value[3]              ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d1.data.value[4]                    ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d2.data.value[2]                    ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d3.data.value[2]                    ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d1.data.value[18]                   ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d2.data.value[19]                   ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d3.data.value[19]                   ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d1.data.value[8]                    ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d2.data.value[11]                   ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d3.data.value[10]                   ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d1.data.value[27]                   ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d2.data.value[24]                   ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_d3.data.value[28]                   ;
+; 6:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |fp32_top|fp32_regs:u_regs|field_storage.FP32_BLOCK.Reg_rez.result.value[14]                ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_core_control:u_control|Mux0                                 ;
+; 4:1                ; 64 bits   ; 128 LEs       ; 128 LEs              ; 0 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_core_mux3:u_add_a|Mux7                                      ;
+; 3:1                ; 11 bits   ; 22 LEs        ; 22 LEs               ; 0 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_sum_normalize:u_normalize|o_sig_grs[3]  ;
+; 4:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align|o_data[21]      ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_sum_normalize:u_normalize|o_sig_grs[14] ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_sum_normalize:u_normalize|o_sig_grs[18] ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 10 LEs               ; 5 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align|o_data[15]      ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align|o_data[9]       ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_sum_normalize:u_normalize|o_sig_grs[20] ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 24 LEs               ; 8 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_core_mux2:u_output|o_data[30]                               ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align|o_data[5]       ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_sum_normalize:u_normalize|o_sig_grs[24] ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align|o_data[1]       ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align|o_data[3]       ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |fp32_top|fp32_core:u_core|fp32_adder:u_adder|fp32a_sum_normalize:u_normalize|o_sig_grs[25] ;
+; 10:1               ; 23 bits   ; 138 LEs       ; 115 LEs              ; 23 LEs                 ; No         ; |fp32_top|fp32_core:u_core|fp32_core_mux2:u_output|o_data[5]                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: avalon_mm_intf:avalon ;
++----------------+-------+-------------------------------------------+
+; Parameter Name ; Value ; Type                                      ;
++----------------+-------+-------------------------------------------+
+; DATA_WIDTH     ; 32    ; Signed Integer                            ;
+; ADDR_WIDTH     ; 30    ; Signed Integer                            ;
++----------------+-------+-------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: fp32_regs:u_regs ;
++--------------------+-------+----------------------------------+
+; Parameter Name     ; Value ; Type                             ;
++--------------------+-------+----------------------------------+
+;  avalon.DATA_WIDTH ; 32    ; Signed Integer                   ;
+;  avalon.ADDR_WIDTH ; 30    ; Signed Integer                   ;
++--------------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mux2:u_norm_mux ;
++----------------+-------+-----------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                    ;
++----------------+-------+-----------------------------------------------------------------------------------------+
+; WIDTH          ; 27    ; Signed Integer                                                                          ;
++----------------+-------+-----------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align ;
++----------------+-------+---------------------------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                                  ;
++----------------+-------+---------------------------------------------------------------------------------------+
+; WIDTH          ; 27    ; Signed Integer                                                                        ;
++----------------+-------+---------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: fp32_core:u_core|fp32_core_zero_bypass:u_mul_zero ;
++----------------+-------+-----------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                  ;
++----------------+-------+-----------------------------------------------------------------------+
+; MULTIPLY       ; 1     ; Signed Integer                                                        ;
++----------------+-------+-----------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: fp32_core:u_core|fp32_core_zero_bypass:u_add_zero ;
++----------------+-------+-----------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                  ;
++----------------+-------+-----------------------------------------------------------------------+
+; MULTIPLY       ; 0     ; Signed Integer                                                        ;
++----------------+-------+-----------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult|lpm_mult:Mult0 ;
++------------------------------------------------+--------------+-------------------------------------------------------------------+
+; Parameter Name                                 ; Value        ; Type                                                              ;
++------------------------------------------------+--------------+-------------------------------------------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON           ; AUTO_CARRY                                                        ;
+; IGNORE_CARRY_BUFFERS                           ; OFF          ; IGNORE_CARRY                                                      ;
+; AUTO_CASCADE_CHAINS                            ; ON           ; AUTO_CASCADE                                                      ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF          ; IGNORE_CASCADE                                                    ;
+; LPM_WIDTHA                                     ; 24           ; Untyped                                                           ;
+; LPM_WIDTHB                                     ; 24           ; Untyped                                                           ;
+; LPM_WIDTHP                                     ; 48           ; Untyped                                                           ;
+; LPM_WIDTHR                                     ; 48           ; Untyped                                                           ;
+; LPM_WIDTHS                                     ; 1            ; Untyped                                                           ;
+; LPM_REPRESENTATION                             ; UNSIGNED     ; Untyped                                                           ;
+; LPM_PIPELINE                                   ; 0            ; Untyped                                                           ;
+; LATENCY                                        ; 0            ; Untyped                                                           ;
+; INPUT_A_IS_CONSTANT                            ; NO           ; Untyped                                                           ;
+; INPUT_B_IS_CONSTANT                            ; NO           ; Untyped                                                           ;
+; USE_EAB                                        ; OFF          ; Untyped                                                           ;
+; MAXIMIZE_SPEED                                 ; 5            ; Untyped                                                           ;
+; DEVICE_FAMILY                                  ; Cyclone IV E ; Untyped                                                           ;
+; CARRY_CHAIN                                    ; MANUAL       ; Untyped                                                           ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT          ; TECH_MAPPER_APEX20K                                               ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO         ; Untyped                                                           ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0            ; Untyped                                                           ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0            ; Untyped                                                           ;
+; CBXI_PARAMETER                                 ; mult_bdt     ; Untyped                                                           ;
+; INPUT_A_FIXED_VALUE                            ; Bx           ; Untyped                                                           ;
+; INPUT_B_FIXED_VALUE                            ; Bx           ; Untyped                                                           ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF          ; Untyped                                                           ;
++------------------------------------------------+--------------+-------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                                                                           ;
++---------------------------------------+----------------------------------------------------------------------------------+
+; Name                                  ; Value                                                                            ;
++---------------------------------------+----------------------------------------------------------------------------------+
+; Number of entity instances            ; 1                                                                                ;
+; Entity Instance                       ; fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 24                                                                               ;
+;     -- LPM_WIDTHB                     ; 24                                                                               ;
+;     -- LPM_WIDTHP                     ; 48                                                                               ;
+;     -- LPM_REPRESENTATION             ; UNSIGNED                                                                         ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                                                               ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                                                               ;
+;     -- USE_EAB                        ; OFF                                                                              ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                                                             ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                                                               ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                                                               ;
++---------------------------------------+----------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fp32_core:u_core|fp32_adder:u_adder|fp32a_pack_normal:u_pack" ;
++-----------------+--------+----------+----------------------------------------------------+
+; Port            ; Type   ; Severity ; Details                                            ;
++-----------------+--------+----------+----------------------------------------------------+
+; o_invalid_input ; Output ; Info     ; Explicitly unconnected                             ;
+; o_overflow      ; Output ; Info     ; Explicitly unconnected                             ;
+; o_underflow     ; Output ; Info     ; Explicitly unconnected                             ;
++-----------------+--------+----------+----------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fp32_core:u_core|fp32_adder:u_adder|fp32a_sig_addsub:u_addsub" ;
++-----------+-------+----------+------------------------------------------------------------+
+; Port      ; Type  ; Severity ; Details                                                    ;
++-----------+-------+----------+------------------------------------------------------------+
+; i_h[2..0] ; Input ; Info     ; Stuck at GND                                               ;
++-----------+-------+----------+------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align" ;
++--------------+-------+----------+-------------------------------------------------------------+
+; Port         ; Type  ; Severity ; Details                                                     ;
++--------------+-------+----------+-------------------------------------------------------------+
+; i_data[2..0] ; Input ; Info     ; Stuck at GND                                                ;
++--------------+-------+----------+-------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_pack_normal:u_pack" ;
++-----------------+--------+----------+--------------------------------------------------------------+
+; Port            ; Type   ; Severity ; Details                                                      ;
++-----------------+--------+----------+--------------------------------------------------------------+
+; i_zero          ; Input  ; Info     ; Stuck at GND                                                 ;
+; o_invalid_input ; Output ; Info     ; Explicitly unconnected                                       ;
+; o_overflow      ; Output ; Info     ; Explicitly unconnected                                       ;
+; o_underflow     ; Output ; Info     ; Explicitly unconnected                                       ;
++-----------------+--------+----------+--------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mul_exp_correct:u_nr"                   ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port         ; Type   ; Severity ; Details                                                                             ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; o_correction ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------+
+; Port Connectivity Checks: "fp32_core:u_core"          ;
++----------+--------+----------+------------------------+
+; Port     ; Type   ; Severity ; Details                ;
++----------+--------+----------+------------------------+
+; o_status ; Output ; Info     ; Explicitly unconnected ;
++----------+--------+----------+------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fp32_regs:u_regs"                                                                                                     ;
++----------------------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port                                   ; Type   ; Severity ; Details                                                                             ;
++----------------------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; hwif_in.FP32_BLOCK.Reg_status.ready.we ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; hwif_in.FP32_BLOCK.Reg_status.busy.we  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; hwif_in.FP32_BLOCK.Reg_status.done.we  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; hwif_out.FP32_BLOCK.Reg_rez            ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------------------------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 9.1 Build 350 03/24/2010 Service Pack 2 SJ Web Edition
+    Info: Processing started: Thu Dec 03 14:26:17 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE2_115_LabVPKA -c DE2_115_LabVPKA
+Info: Found 1 design units, including 1 entities, in source file avalon_mm_intf.sv
+    Info: Found entity 1: avalon_mm_intf
+Info: Found 14 design units, including 14 entities, in source file fp32_adder.sv
+    Info: Found entity 1: fp32_adder
+    Info: Found entity 2: fp32a_fields
+    Info: Found entity 3: fp32a_hidden_bit
+    Info: Found entity 4: fp32a_compare_magnitude
+    Info: Found entity 5: fp32a_swap_operands
+    Info: Found entity 6: fp32a_exp_difference
+    Info: Found entity 7: fp32a_shift_right_jam
+    Info: Found entity 8: fp32a_sig_addsub
+    Info: Found entity 9: fp32a_msb_seeker28
+    Info: Found entity 10: fp32a_sum_normalize
+    Info: Found entity 11: fp32a_round_rne
+    Info: Found entity 12: fp32a_index_offset
+    Info: Found entity 13: fp32a_add_exp_correct
+    Info: Found entity 14: fp32a_pack_normal
+Info: Found 5 design units, including 5 entities, in source file fp32_core.sv
+    Info: Found entity 1: fp32_core
+    Info: Found entity 2: fp32_core_control
+    Info: Found entity 3: fp32_core_mux2
+    Info: Found entity 4: fp32_core_mux3
+    Info: Found entity 5: fp32_core_zero_bypass
+Info: Found 11 design units, including 11 entities, in source file fp32_multiplier.sv
+    Info: Found entity 1: fp32_multiplier
+    Info: Found entity 2: fp32m_fields
+    Info: Found entity 3: fp32m_hidden_bit
+    Info: Found entity 4: fp32m_mult24
+    Info: Found entity 5: fp32m_product_slices
+    Info: Found entity 6: fp32m_mux2
+    Info: Found entity 7: fp32m_round_rne
+    Info: Found entity 8: fp32m_exp_sum
+    Info: Found entity 9: fp32m_bias_subtract
+    Info: Found entity 10: fp32m_mul_exp_correct
+    Info: Found entity 11: fp32m_pack_normal
+Info: Found 1 design units, including 1 entities, in source file fp32_regs.sv
+    Info: Found entity 1: fp32_regs
+Info: Found 1 design units, including 0 entities, in source file fp32_regs_pkg.sv
+    Info: Found design unit 1: fp32_regs_pkg (SystemVerilog)
+Info: Found 1 design units, including 1 entities, in source file fp32_top.sv
+    Info: Found entity 1: fp32_top
+Info: Elaborating entity "fp32_top" for the top level hierarchy
+Info: Elaborating entity "avalon_mm_intf" for hierarchy "avalon_mm_intf:avalon"
+Warning: Entity "avalon_mm_intf" contains only dangling pins
+Info: Elaborating entity "fp32_regs" for hierarchy "fp32_regs:u_regs"
+Warning (10762): Verilog HDL Case Statement warning at fp32_regs.sv(510): can't check case statement for completeness because the case expression has too many possible states
+Info: Elaborating entity "fp32_core" for hierarchy "fp32_core:u_core"
+Info: Elaborating entity "fp32_core_control" for hierarchy "fp32_core:u_core|fp32_core_control:u_control"
+Info: Elaborating entity "fp32_core_mux2" for hierarchy "fp32_core:u_core|fp32_core_mux2:u_mul_a"
+Info: Elaborating entity "fp32_core_mux3" for hierarchy "fp32_core:u_core|fp32_core_mux3:u_add_a"
+Info: Elaborating entity "fp32_multiplier" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier"
+Info: Elaborating entity "fp32m_fields" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_fields:u_fields_a"
+Info: Elaborating entity "fp32m_hidden_bit" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_hidden_bit:u_impl_a"
+Info: Elaborating entity "fp32m_mult24" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult"
+Info: Elaborating entity "fp32m_product_slices" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_product_slices:u_slices"
+Info: Elaborating entity "fp32m_mux2" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mux2:u_norm_mux"
+Info: Elaborating entity "fp32m_round_rne" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_round_rne:u_round"
+Info: Elaborating entity "fp32m_exp_sum" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_exp_sum:u_exp_sum"
+Info: Elaborating entity "fp32m_bias_subtract" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_bias_subtract:u_bias"
+Info: Elaborating entity "fp32m_mul_exp_correct" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mul_exp_correct:u_nr"
+Info: Elaborating entity "fp32m_pack_normal" for hierarchy "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_pack_normal:u_pack"
+Info: Elaborating entity "fp32_adder" for hierarchy "fp32_core:u_core|fp32_adder:u_adder"
+Info: Elaborating entity "fp32a_compare_magnitude" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_compare_magnitude:u_compare"
+Info: Elaborating entity "fp32a_swap_operands" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_swap_operands:u_swap"
+Info: Elaborating entity "fp32a_fields" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_fields:u_fields_h"
+Info: Elaborating entity "fp32a_hidden_bit" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_hidden_bit:u_impl_h"
+Info: Elaborating entity "fp32a_exp_difference" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_exp_difference:u_exp_difference"
+Info: Elaborating entity "fp32a_shift_right_jam" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_shift_right_jam:u_align"
+Info: Elaborating entity "fp32a_sig_addsub" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_sig_addsub:u_addsub"
+Info: Elaborating entity "fp32a_msb_seeker28" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_msb_seeker28:u_msb"
+Info: Elaborating entity "fp32a_sum_normalize" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_sum_normalize:u_normalize"
+Info: Elaborating entity "fp32a_round_rne" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_round_rne:u_round"
+Info: Elaborating entity "fp32a_index_offset" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_index_offset:u_k_offset"
+Info: Elaborating entity "fp32a_add_exp_correct" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_add_exp_correct:u_exp"
+Info: Elaborating entity "fp32a_pack_normal" for hierarchy "fp32_core:u_core|fp32_adder:u_adder|fp32a_pack_normal:u_pack"
+Info: Elaborating entity "fp32_core_zero_bypass" for hierarchy "fp32_core:u_core|fp32_core_zero_bypass:u_mul_zero"
+Info: Elaborating entity "fp32_core_zero_bypass" for hierarchy "fp32_core:u_core|fp32_core_zero_bypass:u_add_zero"
+Info: Inferred 1 megafunctions from design logic
+    Info: Inferred multiplier megafunction ("lpm_mult") from the following logic: "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult|Mult0"
+Info: Elaborated megafunction instantiation "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult|lpm_mult:Mult0"
+Info: Instantiated megafunction "fp32_core:u_core|fp32_multiplier:u_multiplier|fp32m_mult24:u_mult|lpm_mult:Mult0" with the following parameter:
+    Info: Parameter "LPM_WIDTHA" = "24"
+    Info: Parameter "LPM_WIDTHB" = "24"
+    Info: Parameter "LPM_WIDTHP" = "48"
+    Info: Parameter "LPM_WIDTHR" = "48"
+    Info: Parameter "LPM_WIDTHS" = "1"
+    Info: Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info: Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info: Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info: Parameter "MAXIMIZE_SPEED" = "5"
+Info: Found 1 design units, including 1 entities, in source file db/mult_bdt.tdf
+    Info: Found entity 1: mult_bdt
+Info: Ignored 158 buffer(s)
+    Info: Ignored 158 SOFT buffer(s)
+Warning: Output pins are stuck at VCC or GND
+    Warning (13410): Pin "av_response[0]" is stuck at GND
+Info: Timing-Driven Synthesis is running
+Warning: Ignored assignments for entity "DE2_115_LabVPKA" -- entity does not exist in design
+    Warning: Assignment for entity set_global_assignment -name LL_ROOT_REGION ON -entity DE2_115_LabVPKA -section_id "Root Region" was ignored
+    Warning: Assignment for entity set_global_assignment -name LL_MEMBER_STATE LOCKED -entity DE2_115_LabVPKA -section_id "Root Region" was ignored
+Info: Implemented 1780 device resources after synthesis - the final resource count might be different
+    Info: Implemented 70 input pins
+    Info: Implemented 37 output pins
+    Info: Implemented 1666 logic cells
+    Info: Implemented 7 DSP elements
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 7 warnings
+    Info: Peak virtual memory: 236 megabytes
+    Info: Processing ended: Thu Dec 03 14:26:26 2026
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:10
+
+
