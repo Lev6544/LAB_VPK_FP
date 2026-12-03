@@ -1,0 +1,94 @@
+enum fp32_operation_e {
+    ADD     = 0 { desc = "R = A + B"; };
+    MUL     = 1 { desc = "R = A * B"; };
+    ADD_MUL = 2 { desc = "R = (A + B) * C"; };
+    MUL_ADD = 3 { desc = "R = A * B + C"; };
+    MAC     = 4 { desc = "R_new = A * B + R_old; R_initial = 0"; };
+};
+
+reg fp32_operand_reg_t {
+    regwidth = 32;
+    accesswidth = 32;
+    field {
+        sw = w;
+        hw = r;
+        reset = 32'h00000000;
+        desc = "Raw FP32 operand bits; written by software, read by the core";
+    } data[31:0];
+};
+
+field fp32_status_flag_t {
+    sw = r;
+    hw = w;
+    we = true;
+    reset = 0;
+};
+
+regfile fp32_regfile {
+    default regwidth = 32;
+    default accesswidth = 32;
+    name = "FP32 arithmetic unit registers";
+    desc = "Three operands, operation selector, result/accumulator, control and three status flags";
+
+    fp32_operand_reg_t Reg_d1 @ 0x00;
+    Reg_d1->desc = "Operand A: 32-bit FP32 bit pattern";
+
+    fp32_operand_reg_t Reg_d2 @ 0x04;
+    Reg_d2->desc = "Operand B: 32-bit FP32 bit pattern";
+
+    fp32_operand_reg_t Reg_d3 @ 0x08;
+    Reg_d3->desc = "Operand C; unused by ADD, MUL and MAC";
+
+    reg {
+        desc = "Operation selection. Codes 5..15 are reserved and must be rejected by the controller";
+        field {
+            sw = w;
+            hw = r;
+            reset = 0;
+            encode = fp32_operation_e;
+        } operation[3:0];
+    } Reg_sel @ 0x0C;
+
+    // Explicit addresses keep Reg_rez at 0x10 and Reg_control at 0x14.
+    reg {
+        desc = "Write 1 to START or RESET to issue a one-clock command; writing 0 does nothing. If both are set, the controller must give RESET priority";
+        field {
+            sw = w;
+            hw = r;
+            reset = 0;
+            singlepulse = true;
+            desc = "Request one operation. Must not clear the accumulator. Accepted only when the core is ready";
+        } start[0:0];
+        field {
+            sw = w;
+            hw = r;
+            reset = 0;
+            singlepulse = true;
+            desc = "Reset/cancel the datapath operation and clear the result/accumulator; the controller must also reset its status";
+        } soft_reset[1:1];
+    } Reg_control @ 0x14;
+
+    reg {
+        desc = "Last completed result; also the running accumulator in MAC mode. START preserves it; soft RESET clears it";
+        field {
+            sw = r;
+            hw = rw;
+            we = true;
+            reset = 32'h00000000;
+            desc = "Read by software and by the MAC feedback path; written by the core only when its write-enable is asserted";
+        } result[31:0];
+    } Reg_rez @ 0x10;
+    // Integration rule: while soft_reset.value is high, the controller must
+    // drive Reg_rez.result.we low. PeakRDL gives HW writes priority over hwclr.
+    Reg_rez.result->hwclr = Reg_control.soft_reset;
+
+    reg {
+        desc = "Three independent hardware-written flags, NOT a 2-bit encoded state. The controller supplies the next values and write enables";
+        fp32_status_flag_t ready[0:0] = 1;
+        ready->desc = "Bit 0: the core can accept a new START";
+        fp32_status_flag_t busy[1:1];
+        busy->desc = "Bit 1: the core is executing an operation";
+        fp32_status_flag_t done[2:2];
+        done->desc = "Bit 2: the last result is valid. The controller clears it on a new accepted START or RESET";
+    } Reg_status @ 0x18;
+};

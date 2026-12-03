@@ -1,0 +1,6 @@
+// Top-level map. Compile my_regfile.rdl BEFORE this file (see generate.py).
+addrmap fp32_regs {
+    name = "FP32 register space";
+    desc = "Seven registers for ADD, MUL, ADD_MUL, MUL_ADD and MAC";
+    fp32_regfile FP32_BLOCK @ 0x00000000;
+};
